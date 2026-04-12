@@ -1,20 +1,33 @@
+import sys
 from utils import validate_ip, parse_ports
 from scanner import scan_ports
 
 def main():
-    ip = input("Entrez l'adresse IP cible: ")
-    if not validate_ip(ip):
-        print("Adresse IP invalide.")
-        return
+    try:
+        ip = input("Entrez l'adresse IP cible : ")
+        if not validate_ip(ip):
+            print("Adresse IP invalide.")
+            sys.exit(1)
 
-    ports = input("Entrez la plage de ports (ex: 20-100): ")
-    start, end = parse_ports(ports)
-    if start is None:
-        print("Plage de ports invalide.")
-        return
+        num_port = input("Entrez la plage de ports:")
+        try:
+            ports = parse_ports(num_port)
+        except ValueError as e:
+            print(e)
+            sys.exit(1)
 
-    print(f"Scan en cours sur {ip} de {start} à {end}...")
-    scan_ports(ip, start, end)
+        print(f"\nScan en cours sur {ip}...\n")
+        ouvert_ports = scan_ports(ip, ports)
+
+        if ouvert_ports:
+            print("Ports ouverts détectés :")
+            for port in ouvert_ports:
+                print(f" - Port {port}")
+        else:
+            print("Aucun port ouvert détecté.")
+
+    except Exception as e:
+        print(f"Erreur : {e}")
 
 if __name__ == "__main__":
     main()
