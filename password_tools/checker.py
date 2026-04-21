@@ -1,7 +1,7 @@
 def verif_mdp(mdp):
     score = 0
     retour = []
-    if mdp > 12:
+    if len(mdp) > 12:
         score += 1
     else:
         retour.append("Augmentez votre mot de pass")

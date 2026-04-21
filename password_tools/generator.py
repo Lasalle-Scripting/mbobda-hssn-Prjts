@@ -14,4 +14,4 @@ def gen_mdp(long):
             print(f"votre mot de pass généré est:{mdp}")
     except Exception as e:
         print(f"Une erreur est survenu {e}")
-gen_mdp(20)
+gen_mdp(18)
